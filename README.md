@@ -22,7 +22,7 @@
 </tr>
 <tr>
 <td align="center"><a href="#velocity"><img src="media/velocity.webp" width="270" alt="Velocity: a neon speed gauge around large time, filling with steps"></a><br><b>Velocity</b></td>
-<td align="center"><a href="#prohor"><img src="media/prohor.webp" width="270" alt="Prohor: large Bangla numerals whose colour follows the time of day"></a><br><b>Prohor</b></td>
+<td align="center"><a href="#prohor"><img src="media/prohor.webp" width="270" alt="Prohor: large Bangla numerals for the hour and minute"></a><br><b>Prohor</b></td>
 <td align="center"><a href="#britto"><img src="media/britto.webp" width="270" alt="Britto: Bangla hours around the edge with huge minutes in the middle"></a><br><b>Britto</b></td>
 </tr>
 </table>
@@ -132,13 +132,15 @@ A speed gauge for your steps. Thin neon blades light up from cyan to coral as yo
 
 <img src="media/prohor.webp" width="240" alt="Prohor main screen"> <img src="media/prohor-aod.png" width="240" alt="Prohor always-on screen">
 
-প্রহর, in Bangla throughout, with numerals drawn for this face. The hour changes colour and name through the day: ভোর, সকাল, দুপুর, বিকেল, সন্ধ্যা, রাত (dawn, morning, noon, afternoon, evening, night). Shows weekday, date, heart rate and steps, on a 24-hour clock.
+প্রহর, in Bangla throughout, with numerals drawn for this face. The hour takes the watch's accent colour, and the name above it changes through the day: ভোর, সকাল, দুপুর, বিকেল, সন্ধ্যা, রাত (dawn, morning, noon, afternoon, evening, night). Shows weekday, date, heart rate and steps, on a 24-hour clock.
+
+Three numeral styles to choose from in the watch face settings: round, pen and outline. The settings list them as steps, heart rate and calories, with a picture of each style.
 
 ### Britto
 
 <img src="media/britto.webp" width="240" alt="Britto main screen"> <img src="media/britto-aod.png" width="240" alt="Britto always-on screen">
 
-বৃত্ত, also in Bangla. The twelve hours sit around the edge and the current one lights up, with the minutes huge in the middle. Red by day, deep blue from 18:00 to 6:00. Shows weekday, date and steps.
+বৃত্ত, also in Bangla. The twelve hours sit around the edge and the current one lights up, with the minutes huge in the middle. The background is one solid colour, the watch's accent colour, and it deepens from 18:00 to 6:00. Shows weekday, date and steps. The minutes come in the same three styles as Prohor.
 
 ## Build your own
 
