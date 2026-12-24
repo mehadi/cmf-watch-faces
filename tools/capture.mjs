@@ -25,7 +25,7 @@ async function run(face){
     for(let i=0;i<N;i++){
       if(face=='solstice'){const t=(6*60+i*12)%1440;await at(Math.floor(t/60),t%60,i*.5)}else await at(10,9,i*.5);
       const f=`${tmp}/${String(i).padStart(3,'0')}.png`;fs.writeFileSync(f,Buffer.from(await ev(grab),'base64'));files.push(f)}
-    execFileSync('img2webp',['-loop','0','-min_size','-lossy','-q','78','-m','4','-d',face=='solstice'?'100':'50',...files,'-o',`${root}/media/${face}.webp`],{stdio:'ignore'});
+    execFileSync('img2webp',['-loop','0','-kmin','0','-kmax','1','-lossy','-q','82','-m','4','-d',face=='solstice'?'100':'50',...files,'-o',`${root}/media/${face}.webp`],{stdio:'ignore'});
     await at(10,9,18);
     const btns=await ev(`JSON.stringify([...document.querySelectorAll('main button')].map(b=>b.textContent.trim()+'|'+(b.getAttribute('aria-label')||b.title)))`);
     const ok=await ev(`(()=>{const b=[...document.querySelectorAll('main button')].find(b=>/dark_mode|bedtime|nightlight|mode_night|AOD/i.test(b.textContent+(b.getAttribute('aria-label')||'')));b?.click();return !!b})()`);
