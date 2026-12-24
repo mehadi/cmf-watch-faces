@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>তিনটা নতুন ওয়াচ ফেস কনসেপ্ট</title>
+<style>/*FONT*/
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#141417;color:#f3f1ee;font:17px/1.6 "Kohinoor Bangla","Bangla Sangam MN",system-ui,sans-serif}
+main{max-width:1440px;margin:auto;padding:28px 32px 64px}
+.bar{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;margin-bottom:40px}
+label{flex:1 1 240px}label span{display:flex;justify-content:space-between}output{font:600 17px/1.6 FaceRound;color:#ffd08a}
+input{width:100%;accent-color:#ffb547;height:24px;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;color:#f3f1ee;background:#2a2a30;border:0;border-radius:99px;padding:9px 19px;cursor:pointer}button:hover{background:#383840}button[aria-pressed=true]{background:#ffd08a;color:#1c1408}
+:focus-visible{outline:3px solid #7fc4ff;outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.case{aspect-ratio:1;border-radius:50%;padding:6.5%;background:conic-gradient(from 210deg,#3b3d41,#9a9da2,#4a4c50,#26272a,#7d8085,#3b3d41);box-shadow:0 24px 50px #0008,inset 0 0 0 1px #fff2}
+canvas{display:block;width:100%;height:100%;border-radius:50%;background:#000;box-shadow:0 0 0 4px #08080a}
+h2{font:700 34px/1.1 FaceRound,sans-serif;margin:28px 0 8px}p{margin:0;color:#c9c6c2;min-height:5em}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}figure{margin:0}figcaption{margin-top:10px;text-align:center;font-size:15px;color:#c9c6c2}
+@media(max-width:900px){.grid{grid-template-columns:1fr;max-width:480px;margin:auto}p{min-height:0}}
+</style></head><body><main>
+<div class="bar"><label><span>সময় <output id="to"></output></span><input id="t" type="range" min="0" max="1439" value="609"></label>
+<label><span>স্টেপ <output id="so"></output></span><input id="s" type="range" min="0" max="12000" step="50" value="8450"></label>
+<div class="btns"><button id="lapse" aria-pressed="false">টাইম-ল্যাপ্স</button><button id="now" aria-pressed="false">এখনকার সময়</button><button id="aod" aria-pressed="false">Always-on</button></div></div>
+<div class="grid" id="grid"></div></main>
+<script>/*KIT*/</script><script>/*ART*/</script><script>
+ready.then(()=>{const $=i=>document.getElementById(i),ctx=c=>{const g=c.getContext('2d');g.scale(2,2);return g};
+const F=[['Orbit',orbit,orbitArt(),'বিশাল সময়টা গ্রহের দিগন্তের পেছনে ডুবে থাকে। গ্রহ ধীরে ঘোরে, দিনের আলো সময়ের সঙ্গে সরে, রাতে শহরের বাতি জ্বলে।',[['ভোর',{t:390.6,steps:900}],['রাত',{t:1285.15,steps:7310}]]],
+['Momo',momo,momoArt(),'বাঁ চোখের মণি ঘণ্টা দেখায়, ডান চোখেরটা মিনিট, আর সময় লেখা মুখের ভেতর। কম হাঁটলে ভ্রু কুঁচকায়, গোল পূর্ণ হলে মুকুট পরে।',[['গোল পূর্ণ',{t:1115.3,steps:10240}],['রাতে ঘুমঘুম',{t:1370.3,steps:2100}]]],
+['Kintsugi',kintsugi,kinArt(),'ভাঙা কালো চিনামাটি সোনা দিয়ে জোড়া দেওয়ার জাপানি শিল্প। দিনের শুরুতে ফাটল প্রায় খালি থাকে, হাঁটার সঙ্গে সঙ্গে সোনায় ভরে ওঠে।',[['দিনের শুরু',{t:488.4,steps:640}],['গোল পূর্ণ',{t:1090.65,steps:10240}]]]];
+const live=F.map(([n,fn,A,d,st])=>{const e=document.createElement('section');e.innerHTML=`<div class="case"><canvas width="932" height="932" role="img" aria-label="${n}"></canvas></div><h2>${n}</h2><p>${d}</p><div class="mini"></div>`;$('grid').append(e);
+ for(const[c,o]of[...st,['Always-on',{t:609,aod:true}]]){const f=document.createElement('figure');f.innerHTML=`<div class="case"><canvas width="932" height="932"></canvas></div><figcaption>${c}</figcaption>`;e.querySelector('.mini').append(f);fn(ctx(f.querySelector('canvas')),A,{steps:8450,day:'THU',date:24,...o})}
+ return[fn,ctx(e.querySelector('canvas')),A]});
+let base=609,mode='',last=performance.now(),sec=.3;const press=()=>{$('lapse').ariaPressed=mode==='lapse';$('now').ariaPressed=mode==='now'};
+$('t').oninput=()=>{mode='';base=+$('t').value;press()};
+for(const k of['lapse','now'])$(k).onclick=()=>{mode=mode===k?'':k;press()};
+$('aod').onclick=e=>e.target.ariaPressed=e.target.ariaPressed!=='true';
+(function tick(n){const d=Math.max(0,n-last)/1000;last=n;sec=(sec+d/60)%1;if(mode==='lapse')base=(base+d*30)%1440;
+ const x=new Date;if(mode==='now'){base=x.getHours()*60+x.getMinutes();sec=(x.getSeconds()+x.getMilliseconds()/1000)/60}
+ const t=Math.floor(base)+sec,steps=+$('s').value;if(mode)$('t').value=Math.floor(base);
+ $('to').value=two(Math.floor(base/60))+':'+two(Math.floor(base)%60);$('so').value=steps.toLocaleString('en');
+ for(const[fn,g,A]of live)fn(g,A,{t,steps,aod:$('aod').ariaPressed==='true',day:DAYS[x.getDay()],date:x.getDate()});requestAnimationFrame(tick)})(last)});
+</script></body></html>

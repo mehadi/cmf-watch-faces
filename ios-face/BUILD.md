@@ -7,3 +7,6 @@
 - Progress ring: size, stroke, start/end degrees, source, empty/full, "use a ring bitmap"; turn accent tint off.
 - Motion path (Watch Pro 2): the whole 466x466 frame moves; sweeps in on wake, stops at the source value.
 - Conditions can show or hide a layer by any source. No image over 466 px. Keep full-screen layers few.
+- Fast build (Orbit, Momo, Kintsugi in `faces/new-concepts`): `node export.mjs && node bundle.mjs`, put a temporary multi-file input in the editor page, upload `assets/kit.json` + `driver.js`, eval the driver, then `K.load()`, `K.run(face,'aod')`, `K.thumb(face)`, `K.tab('main')`, `K.run(face,'main')`, `K.thumb(face)`, `K.name(...)`. Add the AOD screen on the blank face first; adding it later copies the main screen into it.
+- Weekday number layers want 10 frames. Numbers without leading zeros are left aligned. Several conditions on one layer are ANDed; there is no OR (duplicate the layer).
+- Keep each screen under 5 MB of decoded images, and keep a preview thumbnail on the AOD screen. "Save" stores the face in your FMC account without publishing it; Publish makes it public.

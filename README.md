@@ -2,7 +2,7 @@
 
 # CMF Watch Faces
 
-**Six free faces for the CMF Watch Pro 2, with matching always-on screens.**
+**Nine free faces for the CMF Watch Pro 2, with matching always-on screens.**
 
 <table>
 <tr>
@@ -15,13 +15,18 @@
 <td align="center"><a href="#solstice"><img src="media/solstice.webp" width="270" alt="Solstice: the sun and moon crossing the sky above dark hills"></a><br><b>Solstice</b></td>
 <td align="center"><a href="#reactor-hud"><img src="media/reactor-hud.webp" width="270" alt="Reactor HUD: a sci-fi digital display with a glowing core"></a><br><b>Reactor HUD</b></td>
 </tr>
+<tr>
+<td align="center"><a href="#orbit"><img src="media/orbit.webp" width="270" alt="Orbit: large time setting behind a turning planet"></a><br><b>Orbit</b></td>
+<td align="center"><a href="#momo"><img src="media/momo.webp" width="270" alt="Momo: a furry monster whose pupils are the clock hands"></a><br><b>Momo</b></td>
+<td align="center"><a href="#kintsugi"><img src="media/kintsugi.webp" width="270" alt="Kintsugi: black analog dial with cracks filled in gold"></a><br><b>Kintsugi</b></td>
+</tr>
 </table>
 
 [Install](#install) · [Faces](#faces) · [Build your own](#build-your-own)
 
 </div>
 
-The animations are rendered from the `.bin` files in this repo and sped up: one turn of the seconds takes a full minute on the watch, and Solstice shows a whole day in 8 seconds.
+The animations are rendered from the `.bin` files in this repo and sped up: one turn of the seconds takes a full minute on the watch, and Solstice, Orbit and Momo show a whole day in 8 seconds.
 
 ## Install
 
@@ -51,6 +56,9 @@ The watch holds six faces. To remove one, long-press the current face, swipe to 
 | Edge Glow | [Open in FMC](https://fmc.tools/market/valqapkp0w6xypo) | [edge-glow.bin](https://github.com/mehadi/cmf-watch-faces/raw/main/bin/edge-glow.bin) |
 | Solstice | [Open in FMC](https://fmc.tools/market/6ncn2e1tyme86ob) | [solstice.bin](https://github.com/mehadi/cmf-watch-faces/raw/main/bin/solstice.bin) |
 | Reactor HUD | [Open in FMC](https://fmc.tools/market/ootx60tc5jwualp) | [reactor-hud.bin](https://github.com/mehadi/cmf-watch-faces/raw/main/bin/reactor-hud.bin) |
+| Orbit | [Open in FMC](https://fmc.tools/market/qriemw9fsdqwa21) | [orbit.bin](https://github.com/mehadi/cmf-watch-faces/raw/main/bin/orbit.bin) |
+| Momo | [Open in FMC](https://fmc.tools/market/94i7cyyfdptpotx) | [momo.bin](https://github.com/mehadi/cmf-watch-faces/raw/main/bin/momo.bin) |
+| Kintsugi | [Open in FMC](https://fmc.tools/market/gdy20jgel0hiz5g) | [kintsugi.bin](https://github.com/mehadi/cmf-watch-faces/raw/main/bin/kintsugi.bin) |
 
 ### Aura
 
@@ -88,12 +96,31 @@ The sun crosses its arc in 12 steps between sunrise and sunset, then the stars c
 
 A sci-fi display with a glowing core, battery and step rings, heart rate, and a seconds marker that ticks around the bezel.
 
+### Orbit
+
+<img src="media/orbit.webp" width="240" alt="Orbit main screen"> <img src="media/orbit-aod.png" width="240" alt="Orbit always-on screen">
+
+Large time setting behind a planet that turns once a minute. The daylight shifts between morning, noon and afternoon, and city lights come on from 18:00 to 6:00. A small satellite marks the seconds. Shows date, steps and heart rate.
+
+### Momo
+
+<img src="media/momo.webp" width="240" alt="Momo main screen"> <img src="media/momo-aod.png" width="240" alt="Momo always-on screen">
+
+A furry monster whose left pupil is the hour hand and right pupil the minute hand, with the digital time in its mouth. It blinks, changes colour through the day and gets sleepy at night. It frowns below 30% of your step goal and wears a crown once you reach it.
+
+### Kintsugi
+
+<img src="media/kintsugi.webp" width="240" alt="Kintsugi main screen"> <img src="media/kintsugi-aod.png" width="240" alt="Kintsugi always-on screen">
+
+A black porcelain analog dial, repaired with gold after the Japanese art of kintsugi. The cracks fill with gold in five stages as you approach your step goal. Shows date and steps.
+
 ## Build your own
 
 | Path | What it holds |
 | --- | --- |
 | `bin/` | The finished faces, as published on FMC |
-| `ios-face/faces/<face>/` | Drawing code (`assets.js`) and the exported images for the five newer faces |
+| `ios-face/faces/<face>/` | Drawing code (`assets.js`) and the exported images for Aura, Halo, Meridian, Edge Glow and Solstice |
+| `ios-face/faces/new-concepts/` | The same for Orbit, Momo and Kintsugi, which share one set of scripts |
 | `ios-face/BUILD.md` | How the layers go together in the FMC editor |
 | `reactor-hud/` | The same for Reactor HUD, drawn in Swift |
 | `media/`, `tools/` | The images on this page and the script that renders them |
@@ -104,12 +131,18 @@ Redraw a face's images after editing its `assets.js` (needs Node 22+ and Google 
 node ios-face/export.mjs aura
 ```
 
+For Orbit, Momo and Kintsugi, one command redraws all three:
+
+```bash
+node ios-face/faces/new-concepts/export.mjs
+```
+
 One thing worth knowing: for a smooth second hand, use source `0x12` in the FMC editor. `0x0f` sweeps in the preview but stands still on the watch.
 
 ## Credits
 
 - Built with [FMC](https://fmc.tools), the community editor for CMF watches ([source](https://github.com/fmctools/fmc)).
 - The watch body in the previews is FMC's Watch Pro 2 artwork.
-- Numerals in the five newer faces are [Google Sans Flex](https://github.com/googlefonts/googlesans-flex), under the [SIL Open Font License](ios-face/fonts/OFL.txt).
+- Numerals in every face except Reactor HUD are [Google Sans Flex](https://github.com/googlefonts/googlesans-flex), under the [SIL Open Font License](ios-face/fonts/OFL.txt).
 
 This is an unofficial fan project, not affiliated with CMF or Nothing.
