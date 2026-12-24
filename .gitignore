@@ -1,0 +1,8 @@
+.DS_Store
+# design mockups and superseded drafts, kept locally only
+ios-face/mockups.*
+reactor-hud/assets_v1/
+reactor-hud/make_assets_v1.swift
+# scratch renders
+_check.png
+extreme.png
