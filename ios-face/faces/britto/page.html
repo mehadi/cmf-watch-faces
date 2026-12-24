@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>বৃত্ত: ওয়াচ ফেস মকআপ</title>
+<style>/*FONT*/
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#17181a;color:#f4f1e8;font:17px/1.6 "Kohinoor Bangla","Bangla Sangam MN",system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:44px 28px 64px}
+.hero{display:grid;grid-template-columns:minmax(0,540px) minmax(280px,1fr);gap:64px;align-items:center}
+.case{aspect-ratio:1;border-radius:50%;padding:6.5%;background:conic-gradient(from 210deg,#3b3d41,#9a9da2,#4a4c50,#26272a,#7d8085,#3b3d41);box-shadow:0 28px 60px #0009,inset 0 0 0 1px #fff2}
+canvas{display:block;width:100%;height:100%;border-radius:50%;background:#000;box-shadow:0 0 0 5px #08080a}
+h1{font:700 60px/1.25 "Kohinoor Bangla",sans-serif;margin:0 0 14px}
+p{margin:0;color:#c6cbc3;max-width:46ch}
+label{display:block;margin-top:26px}label span{display:flex;justify-content:space-between;margin-bottom:6px}output{font:600 17px/1.5 FaceRound;color:#ffcf94}
+input{width:100%;accent-color:#ff7a4f;height:24px;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+button{font:inherit;color:#f4f1e8;background:#2a2b2e;border:0;border-radius:99px;padding:9px 19px;cursor:pointer}button:hover{background:#393a3e}button[aria-pressed=true]{background:#ffcf94;color:#1c1408}
+:focus-visible{outline:3px solid #7fd8c4;outline-offset:3px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 56px;margin-top:64px}figure{margin:0}figcaption{margin-top:14px;text-align:center;font-size:16px;color:#c6cbc3}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:36px}.row{grid-template-columns:1fr 1fr}}
+</style></head><body><main>
+<section class="hero"><div class="case"><canvas id="live" width="932" height="932" role="img" aria-label="বৃত্ত ওয়াচ ফেসের লাইভ মকআপ"></canvas></div>
+<div><h1>বৃত্ত</h1><p>চারপাশে বারো ঘণ্টা, এখনকার ঘণ্টাটা জ্বলে থাকে। মাঝখানে বড় করে মিনিট। দিনে টকটকে লাল, সন্ধ্যা ছয়টার পর গাঢ় নীল।</p>
+<label><span>সময় <output id="to"></output></span><input id="t" type="range" min="0" max="1439" value="609"></label>
+<label><span>স্টেপ <output id="so"></output></span><input id="s" type="range" min="0" max="12000" step="50" value="8450"></label>
+<div class="btns"><button id="lapse" aria-pressed="false">টাইম-ল্যাপ্স</button><button id="now" aria-pressed="false">এখনকার সময়</button><button id="aod" aria-pressed="false">Always-on</button></div></div></section>
+<section class="row" id="row"></section></main>
+<script>/*KIT*/</script><script>/*ART*/</script><script>
+ready.then(()=>{const A=art(),$=i=>document.getElementById(i);
+for(const[c,o]of[['দুপুর ৩:৪৭',{t:947.3,steps:6120}],['রাত ৮:২৬',{t:1226.7,steps:9350}],['Always-on',{t:609,aod:true}]]){const f=document.createElement('figure');f.innerHTML='<div class="case"><canvas width="932" height="932"></canvas></div><figcaption>'+c+'</figcaption>';$('row').append(f);const g=f.querySelector('canvas').getContext('2d');g.scale(2,2);face(g,A,o)}
+const g=$('live').getContext('2d');g.scale(2,2);let base=609,mode='',last=performance.now(),sec=.3;
+const press=()=>{$('lapse').ariaPressed=mode==='lapse';$('now').ariaPressed=mode==='now'};
+$('t').oninput=()=>{mode='';base=+$('t').value;press()};
+for(const k of['lapse','now'])$(k).onclick=()=>{mode=mode===k?'':k;press()};
+$('aod').onclick=e=>e.target.ariaPressed=e.target.ariaPressed!=='true';
+(function tick(n){const d=Math.max(0,n-last)/1000;last=n;sec=(sec+d/60)%1;if(mode==='lapse')base=(base+d*30)%1440;
+ const x=new Date;if(mode==='now'){base=x.getHours()*60+x.getMinutes();sec=(x.getSeconds()+x.getMilliseconds()/1000)/60}
+ const t=Math.floor(base)+sec,st=+$('s').value;if(mode)$('t').value=Math.floor(base);
+ $('to').value=two(Math.floor(base/60))+':'+two(Math.floor(base)%60);$('so').value=st.toLocaleString('en');
+ face(g,A,{t,steps:st,aod:$('aod').ariaPressed==='true',day:DAYS[x.getDay()],date:x.getDate()});requestAnimationFrame(tick)})(last)});
+</script></body></html>

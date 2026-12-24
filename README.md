@@ -2,7 +2,7 @@
 
 # CMF Watch Faces
 
-**Ten free faces for the CMF Watch Pro 2, with matching always-on screens.**
+**Twelve free faces for the CMF Watch Pro 2, with matching always-on screens.**
 
 <table>
 <tr>
@@ -16,12 +16,14 @@
 <td align="center"><a href="#reactor-hud"><img src="media/reactor-hud.webp" width="270" alt="Reactor HUD: a sci-fi digital display with a glowing core"></a><br><b>Reactor HUD</b></td>
 </tr>
 <tr>
-<td align="center"><a href="#orbit"><img src="media/orbit.webp" width="270" alt="Orbit: large time setting behind a turning planet"></a><br><b>Orbit</b></td>
+<td align="center"><a href="#orbit"><img src="media/orbit.webp" width="270" alt="Orbit: large time setting behind a planet"></a><br><b>Orbit</b></td>
 <td align="center"><a href="#momo"><img src="media/momo.webp" width="270" alt="Momo: a furry monster whose pupils are the clock hands"></a><br><b>Momo</b></td>
 <td align="center"><a href="#kintsugi"><img src="media/kintsugi.webp" width="270" alt="Kintsugi: black analog dial with cracks filled in gold"></a><br><b>Kintsugi</b></td>
 </tr>
 <tr>
-<td align="center" colspan="3"><a href="#velocity"><img src="media/velocity.webp" width="270" alt="Velocity: a neon speed gauge around large time, filling with steps"></a><br><b>Velocity</b></td>
+<td align="center"><a href="#velocity"><img src="media/velocity.webp" width="270" alt="Velocity: a neon speed gauge around large time, filling with steps"></a><br><b>Velocity</b></td>
+<td align="center"><a href="#prohor"><img src="media/prohor.webp" width="270" alt="Prohor: large Bangla numerals whose colour follows the time of day"></a><br><b>Prohor</b></td>
+<td align="center"><a href="#britto"><img src="media/britto.webp" width="270" alt="Britto: Bangla hours around the edge with huge minutes in the middle"></a><br><b>Britto</b></td>
 </tr>
 </table>
 
@@ -29,7 +31,7 @@
 
 </div>
 
-The animations are rendered from the `.bin` files in this repo and sped up: one turn of the seconds takes a full minute on the watch, and Solstice, Orbit and Momo show a whole day in 8 seconds.
+The animations are rendered from the `.bin` files in this repo and sped up: one turn of the seconds takes a full minute on the watch, and Solstice, Orbit, Momo, Prohor and Britto show a whole day in 8 seconds.
 
 ## Install
 
@@ -63,6 +65,8 @@ The watch holds six faces. To remove one, long-press the current face, swipe to 
 | Momo | [Open in FMC](https://fmc.tools/market/94i7cyyfdptpotx) | [momo.bin](https://github.com/mehadi/cmf-watch-faces/raw/main/bin/momo.bin) |
 | Kintsugi | [Open in FMC](https://fmc.tools/market/gdy20jgel0hiz5g) | [kintsugi.bin](https://github.com/mehadi/cmf-watch-faces/raw/main/bin/kintsugi.bin) |
 | Velocity | [Open in FMC](https://fmc.tools/market/n6nu5p4rtim1f9k) | [velocity.bin](https://github.com/mehadi/cmf-watch-faces/raw/main/bin/velocity.bin) |
+| Prohor | [Open in FMC](https://fmc.tools/market/gls0lhmg7ozxjqb) | [prohor.bin](https://github.com/mehadi/cmf-watch-faces/raw/main/bin/prohor.bin) |
+| Britto | [Open in FMC](https://fmc.tools/market/faxk1fwu4i2nauj) | [britto.bin](https://github.com/mehadi/cmf-watch-faces/raw/main/bin/britto.bin) |
 
 ### Aura
 
@@ -104,7 +108,7 @@ A sci-fi display with a glowing core, battery and step rings, heart rate, and a 
 
 <img src="media/orbit.webp" width="240" alt="Orbit main screen"> <img src="media/orbit-aod.png" width="240" alt="Orbit always-on screen">
 
-Large time setting behind a planet that turns once a minute. The daylight shifts between morning, noon and afternoon, and city lights come on from 18:00 to 6:00. A small satellite marks the seconds. Shows date, steps and heart rate.
+Large time setting behind a planet. The light changes from morning to afternoon, and city lights come on from 18:00 to 6:00. A small satellite marks the seconds. Shows date, steps and heart rate.
 
 ### Momo
 
@@ -124,6 +128,18 @@ A black porcelain analog dial, repaired with gold after the Japanese art of kint
 
 A speed gauge for your steps. Thin neon blades light up from cyan to coral as you walk, with a gold tip at your current progress, and the whole ring turns gold at your step goal. A light at the rim marks the seconds, and a decorative waveform drifts behind the blades. Shows date, steps, heart rate and battery.
 
+### Prohor
+
+<img src="media/prohor.webp" width="240" alt="Prohor main screen"> <img src="media/prohor-aod.png" width="240" alt="Prohor always-on screen">
+
+প্রহর, in Bangla throughout, with numerals drawn for this face. The hour changes colour and name through the day: ভোর, সকাল, দুপুর, বিকেল, সন্ধ্যা, রাত (dawn, morning, noon, afternoon, evening, night). Shows weekday, date, heart rate and steps, on a 24-hour clock.
+
+### Britto
+
+<img src="media/britto.webp" width="240" alt="Britto main screen"> <img src="media/britto-aod.png" width="240" alt="Britto always-on screen">
+
+বৃত্ত, also in Bangla. The twelve hours sit around the edge and the current one lights up, with the minutes huge in the middle. Red by day, deep blue from 18:00 to 6:00. Shows weekday, date and steps.
+
 ## Build your own
 
 | Path | What it holds |
@@ -131,6 +147,7 @@ A speed gauge for your steps. Thin neon blades light up from cyan to coral as yo
 | `bin/` | The finished faces, as published on FMC |
 | `ios-face/faces/<face>/` | Drawing code (`assets.js`) and the exported images for Aura, Halo, Meridian, Edge Glow and Solstice |
 | `ios-face/faces/new-concepts/` | The same for Orbit, Momo and Kintsugi, which share one set of scripts |
+| `ios-face/faces/bangla/` | Layers and images for Prohor and Britto; their drawing code is in `ios-face/faces/prohor/` and `ios-face/faces/britto/` |
 | `ios-face/faces/velocity/` | The same for Velocity, plus `build.mjs`, which writes the `.bin` without the editor |
 | `ios-face/BUILD.md` | How the layers go together in the FMC editor |
 | `reactor-hud/` | The same for Reactor HUD, drawn in Swift |
@@ -148,6 +165,12 @@ For Orbit, Momo and Kintsugi, one command redraws all three:
 node ios-face/faces/new-concepts/export.mjs
 ```
 
+For Prohor or Britto:
+
+```bash
+node ios-face/faces/bangla/export.mjs prohor
+```
+
 Velocity's `.bin` is built from code, using a checkout of the [FMC source](https://github.com/fmctools/fmc):
 
 ```bash
@@ -161,6 +184,6 @@ One thing worth knowing: for a smooth second hand, use source `0x12` in the FMC 
 
 - Built with [FMC](https://fmc.tools), the community editor for CMF watches ([source](https://github.com/fmctools/fmc)).
 - The watch body in the previews is FMC's Watch Pro 2 artwork.
-- Numerals in every face except Reactor HUD are [Google Sans Flex](https://github.com/googlefonts/googlesans-flex), under the [SIL Open Font License](ios-face/fonts/OFL.txt).
+- Numerals in every face except Reactor HUD, Prohor and Britto are [Google Sans Flex](https://github.com/googlefonts/googlesans-flex), under the [SIL Open Font License](ios-face/fonts/OFL.txt). In Prohor and Britto the large numerals are drawn in code, and the small text is [Anek Bangla](https://github.com/EkType/Anek), under the [same license](ios-face/fonts/anek-bangla/OFL.txt).
 
 This is an unofficial fan project, not affiliated with CMF or Nothing.

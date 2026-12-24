@@ -5,7 +5,7 @@ const root=path.resolve(import.meta.dirname,'..'),ids=JSON.parse(fs.readFileSync
 const N=240,sleep=ms=>new Promise(r=>setTimeout(r,ms)),sh=promisify(execFile);   // 240 frames at 30 fps: one minute in 8 s
 const ms=i=>i%3==2?34:33;
 // Watch body: FMC's Watch Pro 2 renders, loaded from the site.
-const look={aura:'dark-grey',halo:'orange',meridian:'light-grey','edge-glow':'dark-grey',solstice:'blue','reactor-hud':'dark-grey',orbit:'blue',momo:'orange',kintsugi:'dark-grey',velocity:'dark-grey'};
+const look={aura:'dark-grey',halo:'orange',meridian:'light-grey','edge-glow':'dark-grey',solstice:'blue','reactor-hud':'dark-grey',orbit:'blue',momo:'orange',kintsugi:'dark-grey',velocity:'dark-grey',prohor:'dark-grey',britto:'orange'};
 // Output is 550x776 with the 404px screen at (68,186). In the 1144px render the glass is centred at (572,574), 592px across, and the screen is 94% of that.
 const body=c=>`(async()=>{const i=new Image;i.src='/frames/watch-pro-2-${c}.webp';await i.decode();const c=document.createElement('canvas');c.width=550;c.height=776;const g=c.getContext('2d'),k=404/(1144*.5175*.94);g.imageSmoothingQuality='high';g.drawImage(i,270-572*k,388-574*k,1144*k,1144*k);g.beginPath();g.arc(270,388,293*k,0,7);g.fill();window.__frame=c;return 1})()`;
 // Faces where colour moves everywhere: every frame is stored whole, so no compression blocks build up.
@@ -32,8 +32,8 @@ async function run(face){
     await ev(body(look[face]));
     const files=[],mux=soft.includes(face),out=`${root}/media/${face}.webp`;
     for(let i=0;i<N;i++){
-      // Solstice and Orbit run through a whole day, one hour every 10 frames. Momo does too, with the minutes moving.
-      if(face=='momo')await at((6+Math.floor(i/10))%24,i%10*6,i*60/N);else if(face=='solstice'||face=='orbit')await at((6+Math.floor(i/10))%24,0,i*60/N);else await at(10,9,i*60/N);
+      // Solstice and Orbit run through a whole day, one hour every 10 frames. Momo, Prohor and Britto do too, with the minutes moving.
+      if(['momo','prohor','britto'].includes(face))await at((6+Math.floor(i/10))%24,i%10*6,i*60/N);else if(face=='solstice'||face=='orbit')await at((6+Math.floor(i/10))%24,0,i*60/N);else await at(10,9,i*60/N);
       files.push(await shot(`${tmp}/${String(i).padStart(3,'0')}.png`,!mux||i==0))}
     if(mux){
       const q=files.map((f,i)=>[f,i]);

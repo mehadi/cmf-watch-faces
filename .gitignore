@@ -9,3 +9,5 @@ _check.png
 extreme.png
 # upload bundle, rebuilt by bundle.mjs
 ios-face/faces/new-concepts/assets/kit.json
+ios-face/faces/bangla/assets/*/kit.json
+ios-face/faces/bangla/assets/*/check_*

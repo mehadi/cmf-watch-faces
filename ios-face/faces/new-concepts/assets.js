@@ -12,23 +12,30 @@ const WARN=[];
 const ds=(w,h,f,base,col)=>digits(w,h,f,(g,n,x,F)=>text(g,n,x,base,F,col));
 const wk=(w,h,f,base,col,ls)=>[...DAYS,'SUN','',''].map(d=>layer(g=>text(g,d,w-1+ls,base,f,col,{align:'right',ls}),w,h));
 ready.then(()=>{
-  { cur='orbit';LAY[cur]=[];const A=orbitArt(),day=[['hour','≥',6],['hour','<',18]],n1=[['hour','≥',18]],n2=[['hour','<',6]];
-    const bg=a=>layer(g=>{put(g,A.space);put(g,a)}),full=[0,0,W,W];
-    img('bg_night',bg(A.airN),[],'main',full);img('bg_day',bg(A.airD),day,'main',full);
+  { cur='orbit';LAY[cur]=[];const A=orbitArt();
+    // Kept light for the watch: sky, planet, shade and labels are baked together, so the satellite is the only thing that moves.
+    const CUT=150,low=[0,CUT,W,W-CUT],ST={night:[A.night,A.airN,216,null],am:[A.day,A.airD,216,-34],pm:[A.day,A.airD,70,34]};
+    const ball=k=>layer(g=>{const[p,,r,sh]=ST[k];spin(g,p,r,C,PY);if(sh!=null){g.globalCompositeOperation='source-atop';spin(g,A.term,sh,C,PY)}});
+    const scene=k=>layer(g=>{put(g,A.space);put(g,layer(q=>{put(q,ST[k][1]);q.globalCompositeOperation='destination-in';q.fillStyle=lin(q,0,CUT,0,CUT+36,[0,'#0000'],[1,'#000']);q.fillRect(0,0,W,W)}));put(g,ball(k));put(g,A.dim);
+      label(g,'STEPS',381,12.5,'#e3edff',{x:139,ls:1.6,align:'left'});label(g,'BPM',381,12.5,'#e3edff',{x:279,ls:1.6,align:'left'})});
+    const am=[['hour','≥',6],['hour','<',12]],pm=[['hour','≥',12],['hour','<',18]],B={},P={};for(const k in ST){B[k]=scene(k);P[k]=ball(k)}
+    asset('orbit_base.png',down(B.night,0,0,W,W)); // goes into the editor's own background layer
+    img('low_am',B.am,am,'main',low);img('low_pm',B.pm,pm,'main',low);
     hnd('sat',A.sat,'sec');
     const D=digits(74,96,`800 120px ${T}`,(g,n,x,f)=>text(g,n,x,91,f,lin(g,0,4,0,94,[0,'#ffffff'],[1,'#a9c8ff'])));
     num2('time',D,{src:'hour (24h)',digits:2,x:79,y:119});again('time',{n:'time_m',src:'minute',x:239});
-    hnd('planet_day',A.day,'sec',day,'main',C,PY);hnd('planet_night',A.night,'sec',n1,'main',C,PY);again('planet_night',{n:'planet_night2',cond:n2});
-    const sh=a=>{const l=layer(g=>spin(g,A.term,a,C,PY));return l};
-    img('shade_am',sh(-62),[['hour','≥',6],['hour','<',10]]);img('shade_noon',sh(0),[['hour','≥',10],['hour','<',14]]);img('shade_pm',sh(62),[['hour','≥',14],['hour','<',18]]);
-    img('labels',layer(g=>{put(g,A.dim);label(g,'STEPS',381,12.5,'#e3edff',{x:139,ls:1.6,align:'left'});label(g,'BPM',381,12.5,'#e3edff',{x:279,ls:1.6,align:'left'})}));
+    // small caps of the planet that sit in front of the numerals
+    const cap=[C-72,204,144,14];img('cap_night',P.night,[],'main',cap);img('cap_am',P.am,am,'main',cap);img('cap_pm',P.pm,pm,'main',cap);
     const d=ds(21,32,`800 31px ${T}`,27,'#fff');num2('stat',d,{src:'steps',digits:5,zero:false,x:136,y:335});again('stat',{n:'bpm',src:'heart rate',digits:3,x:276});
-    num2('week',wk(58,24,`500 19px ${T}`,18,'#fff',2.5),{src:'weekday',x:176,y:70});num2('date',ds(14,24,`500 19px ${T}`,18,'#fff'),{src:'day of month',digits:2,x:242,y:70});
+    const wd=wk(58,24,`500 19px ${T}`,18,'#fff',2.5),dd=ds(14,24,`500 19px ${T}`,18,'#fff');num2('week',wd,{src:'weekday',x:176,y:70});num2('date',dd,{src:'day of month',digits:2,x:242,y:70});
+    // the finished face, put together from the same layers
+    const view=(k,t,sec)=>layer(g=>{put(g,B[k]);spin(g,A.sat,sec*6);[...t].forEach((n,i)=>put(g,D[n],[79,153,239,313][i],119));g.save();g.beginPath();g.rect(...cap);g.clip();put(g,P[k]);g.restore();
+      [...'8450'].forEach((n,i)=>put(g,d[n],136+i*21,335));[...'72'].forEach((n,i)=>put(g,d[n],276+i*21,335));put(g,wd[4],176,70);put(g,dd[2],242,70);put(g,dd[4],256,70)});
     img('aod_rim',layer(g=>{disc(g,C,PY,PR,'#000');put(g,A.aodRim)}),[],'aod');
     LAY[cur].pop();num2('aod_time',digits(74,96,`800 120px ${T}`,(g,n,x,f)=>text(g,n,x,91,f,lin(g,0,4,0,94,[0,'#8d9ab8'],[1,'#5c6888']))),{src:'hour (24h)',digits:2,x:79,y:119,scr:'aod'});again('aod_time',{n:'aod_time_m',src:'minute',x:239});
     { const b=box(layer(g=>{disc(g,C,PY,PR,'#000');put(g,A.aodRim)}));add({t:'image',n:'aod_rim',x:b[0],y:b[1],w:b[2],h:b[3],cond:[],scr:'aod'}) }
     num2('aod_week',wk(58,24,`500 19px ${T}`,18,'#8d9ab8',2.5),{src:'weekday',x:176,y:70,scr:'aod'});num2('aod_date',ds(14,24,`500 19px ${T}`,18,'#8d9ab8'),{src:'day of month',digits:2,x:242,y:70,scr:'aod'});
-    const pv=a=>layer(g=>orbit(g,A,{t:609.6,steps:8450,aod:a,day:'THU',date:24}));asset('orbit_preview.png',down(pv(false),0,0,W,W)) }
+    asset('orbit_preview.png',down(view('am','1009',36),0,0,W,W));asset('orbit_pm.png',down(view('pm','1620',12),0,0,W,W));asset('orbit_night.png',down(view('night','2140',50),0,0,W,W)) }
   { cur='momo';LAY[cur]=[];const A=momoArt(),full=[0,0,W,W],day=[['hour','≥',6],['hour','<',17]],eve=[['hour','≥',17],['hour','<',21]];
     const bg=k=>layer(g=>{put(g,A.fur[k]);put(g,A.eyes)});
     img('bg_night',bg('night'),[],'main',full);img('bg_day',bg('day'),day,'main',full);img('bg_eve',bg('eve'),eve,'main',full);
