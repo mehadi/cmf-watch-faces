@@ -2,7 +2,7 @@
 
 # CMF Watch Faces
 
-**Nine free faces for the CMF Watch Pro 2, with matching always-on screens.**
+**Ten free faces for the CMF Watch Pro 2, with matching always-on screens.**
 
 <table>
 <tr>
@@ -19,6 +19,9 @@
 <td align="center"><a href="#orbit"><img src="media/orbit.webp" width="270" alt="Orbit: large time setting behind a turning planet"></a><br><b>Orbit</b></td>
 <td align="center"><a href="#momo"><img src="media/momo.webp" width="270" alt="Momo: a furry monster whose pupils are the clock hands"></a><br><b>Momo</b></td>
 <td align="center"><a href="#kintsugi"><img src="media/kintsugi.webp" width="270" alt="Kintsugi: black analog dial with cracks filled in gold"></a><br><b>Kintsugi</b></td>
+</tr>
+<tr>
+<td align="center" colspan="3"><a href="#velocity"><img src="media/velocity.webp" width="270" alt="Velocity: a neon speed gauge around large time, filling with steps"></a><br><b>Velocity</b></td>
 </tr>
 </table>
 
@@ -59,6 +62,7 @@ The watch holds six faces. To remove one, long-press the current face, swipe to 
 | Orbit | [Open in FMC](https://fmc.tools/market/qriemw9fsdqwa21) | [orbit.bin](https://github.com/mehadi/cmf-watch-faces/raw/main/bin/orbit.bin) |
 | Momo | [Open in FMC](https://fmc.tools/market/94i7cyyfdptpotx) | [momo.bin](https://github.com/mehadi/cmf-watch-faces/raw/main/bin/momo.bin) |
 | Kintsugi | [Open in FMC](https://fmc.tools/market/gdy20jgel0hiz5g) | [kintsugi.bin](https://github.com/mehadi/cmf-watch-faces/raw/main/bin/kintsugi.bin) |
+| Velocity | [Open in FMC](https://fmc.tools/market/n6nu5p4rtim1f9k) | [velocity.bin](https://github.com/mehadi/cmf-watch-faces/raw/main/bin/velocity.bin) |
 
 ### Aura
 
@@ -114,6 +118,12 @@ A furry monster whose left pupil is the hour hand and right pupil the minute han
 
 A black porcelain analog dial, repaired with gold after the Japanese art of kintsugi. The cracks fill with gold in five stages as you approach your step goal. Shows date and steps.
 
+### Velocity
+
+<img src="media/velocity.webp" width="240" alt="Velocity main screen"> <img src="media/velocity-aod.png" width="240" alt="Velocity always-on screen">
+
+A speed gauge for your steps. Thin neon blades light up from cyan to coral as you walk, with a gold tip at your current progress, and the whole ring turns gold at your step goal. A light at the rim marks the seconds, and a decorative waveform drifts behind the blades. Shows date, steps, heart rate and battery.
+
 ## Build your own
 
 | Path | What it holds |
@@ -121,6 +131,7 @@ A black porcelain analog dial, repaired with gold after the Japanese art of kint
 | `bin/` | The finished faces, as published on FMC |
 | `ios-face/faces/<face>/` | Drawing code (`assets.js`) and the exported images for Aura, Halo, Meridian, Edge Glow and Solstice |
 | `ios-face/faces/new-concepts/` | The same for Orbit, Momo and Kintsugi, which share one set of scripts |
+| `ios-face/faces/velocity/` | The same for Velocity, plus `build.mjs`, which writes the `.bin` without the editor |
 | `ios-face/BUILD.md` | How the layers go together in the FMC editor |
 | `reactor-hud/` | The same for Reactor HUD, drawn in Swift |
 | `media/`, `tools/` | The images on this page and the script that renders them |
@@ -135,6 +146,13 @@ For Orbit, Momo and Kintsugi, one command redraws all three:
 
 ```bash
 node ios-face/faces/new-concepts/export.mjs
+```
+
+Velocity's `.bin` is built from code, using a checkout of the [FMC source](https://github.com/fmctools/fmc):
+
+```bash
+node ios-face/export.mjs velocity
+FMC_SRC=/path/to/fmc node ios-face/faces/velocity/build.mjs
 ```
 
 One thing worth knowing: for a smooth second hand, use source `0x12` in the FMC editor. `0x0f` sweeps in the preview but stands still on the watch.
