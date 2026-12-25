@@ -2,6 +2,7 @@
 # design mockups and superseded drafts, kept locally only
 ios-face/mockups.*
 ios-face/faces/*/mockup.*
+ios-face/faces/realistic/BRIEF.md
 reactor-hud/assets_v1/
 reactor-hud/make_assets_v1.swift
 # scratch renders
