@@ -2,7 +2,7 @@
 
 # CMF Watch Faces
 
-**Fifteen free faces for the CMF Watch Pro 2, with matching always-on screens.**
+**Eighteen free faces for the CMF Watch Pro 2, with matching always-on screens.**
 
 <table>
 <tr>
@@ -29,6 +29,11 @@
 <td align="center"><a href="#cathode"><img src="media/cathode.webp" width="270" alt="Cathode: four glowing nixie tubes on a dark instrument panel"></a><br><b>Cathode</b></td>
 <td align="center"><a href="#calibre"><img src="media/calibre.webp" width="270" alt="Calibre: a skeleton mechanical watch with a turning tourbillon"></a><br><b>Calibre</b></td>
 <td align="center"><a href="#downpour"><img src="media/downpour.webp" width="270" alt="Downpour: the time wiped into a fogged window on a rainy night"></a><br><b>Downpour</b></td>
+</tr>
+<tr>
+<td align="center"><a href="#module-83"><img src="media/module-83.webp" width="270" alt="Module 83: an early-80s digital watch with three round LCD windows"></a><br><b>Module 83</b></td>
+<td align="center"><a href="#star-catcher"><img src="media/star-catcher.webp" width="270" alt="Star Catcher: an LCD game where a cat nets falling stars"></a><br><b>Star Catcher</b></td>
+<td align="center"><a href="#turbo-86"><img src="media/turbo-86.webp" width="270" alt="Turbo 86: an 80s digital car dashboard"></a><br><b>Turbo 86</b></td>
 </tr>
 </table>
 
@@ -75,6 +80,9 @@ The watch holds six faces. To remove one, long-press the current face, swipe to 
 | Cathode | [Open in FMC](https://fmc.tools/market/7neglhx0h7k2y2z) | [cathode.bin](https://github.com/mehadi/cmf-watch-faces/raw/main/bin/cathode.bin) |
 | Calibre | [Open in FMC](https://fmc.tools/market/gm5zxliy3i7kh8s) | [calibre.bin](https://github.com/mehadi/cmf-watch-faces/raw/main/bin/calibre.bin) |
 | Downpour | [Open in FMC](https://fmc.tools/market/41um6ug65gppjmu) | [downpour.bin](https://github.com/mehadi/cmf-watch-faces/raw/main/bin/downpour.bin) |
+| Module 83 | [Open in FMC](https://fmc.tools/market/w2xffoex6540lm4) | [module-83.bin](https://github.com/mehadi/cmf-watch-faces/raw/main/bin/module-83.bin) |
+| Star Catcher | [Open in FMC](https://fmc.tools/market/pehb3ic9vnztmxf) | [star-catcher.bin](https://github.com/mehadi/cmf-watch-faces/raw/main/bin/star-catcher.bin) |
+| Turbo 86 | [Open in FMC](https://fmc.tools/market/g1kt8fnmerl2jz3) | [turbo-86.bin](https://github.com/mehadi/cmf-watch-faces/raw/main/bin/turbo-86.bin) |
 
 ### Aura
 
@@ -168,6 +176,24 @@ A skeleton mechanical watch, rendered in 3D. The tourbillon turns once a minute,
 
 The time, wiped with a fingertip into a fogged window on a rainy night. City lights blur through the mist and turn sharp where the glass is clear. Two drops run down the pane with the seconds. Shows weekday, date, month, heart rate and steps.
 
+### Module 83
+
+<img src="media/module-83.webp" width="240" alt="Module 83 main screen"> <img src="media/module-83-aod.png" width="240" alt="Module 83 always-on screen">
+
+An early-80s digital watch in brushed blue metal. The backlight comes on by itself from 18:00 to 6:00. Three round windows fill up piece by piece: steps, seconds and battery. Shows weekday, month, date, steps and heart rate.
+
+### Star Catcher
+
+<img src="media/star-catcher.webp" width="240" alt="Star Catcher main screen"> <img src="media/star-catcher-aod.png" width="240" alt="Star Catcher always-on screen">
+
+An 80s handheld LCD game that plays itself. A cat on the rooftops nets falling stars, one step every second, and sleeps from 22:00 to 6:00. Steps are the score, HI-SCORE lights up at your step goal, and three fish show the battery. Shows weekday, date and heart rate. The red buttons are part of the picture.
+
+### Turbo 86
+
+<img src="media/turbo-86.webp" width="240" alt="Turbo 86 main screen"> <img src="media/turbo-86-aod.png" width="240" alt="Turbo 86 always-on screen">
+
+The digital dashboard of an 80s sports car. The bars sweep from green through amber to red as you near your step goal, and a trophy lights up when you reach it. The road moves with the seconds, and the headlight lamp comes on from 18:00 to 6:00. Shows weekday, date, steps, heart rate and battery.
+
 ## Build your own
 
 | Path | What it holds |
@@ -178,6 +204,7 @@ The time, wiped with a fingertip into a fogged window on a rainy night. City lig
 | `ios-face/faces/bangla/` | Layers and images for Prohor and Britto; their drawing code is in `ios-face/faces/prohor/` and `ios-face/faces/britto/` |
 | `ios-face/faces/velocity/` | The same for Velocity, plus `build.mjs`, which writes the `.bin` without the editor |
 | `ios-face/faces/realistic/` | Cathode, Calibre and Downpour: the 3D scenes and optics code (Python), the rendered images, and a `build.mjs` for each |
+| `ios-face/faces/lcd/` | Module 83, Star Catcher and Turbo 86: the housings (Blender), the LCD drawing code and images, and a `build.mjs` for each |
 | `ios-face/BUILD.md` | How the layers go together in the FMC editor |
 | `reactor-hud/` | The same for Reactor HUD, drawn in Swift |
 | `media/`, `tools/` | The images on this page and the script that renders them |
@@ -207,7 +234,7 @@ node ios-face/export.mjs velocity
 FMC_SRC=/path/to/fmc node ios-face/faces/velocity/build.mjs
 ```
 
-Cathode, Calibre and Downpour are built the same way from their rendered images. Changing the images themselves needs [Blender](https://www.blender.org) 5.3:
+Cathode, Calibre, Downpour and the three LCD faces are built the same way from their rendered images. Changing the images themselves needs [Blender](https://www.blender.org) 5.3:
 
 ```bash
 FMC_SRC=/path/to/fmc node ios-face/faces/realistic/cathode/build.mjs
@@ -219,6 +246,6 @@ One thing worth knowing: for a smooth second hand, use source `0x12` in the FMC 
 
 - Built with [FMC](https://fmc.tools), the community editor for CMF watches ([source](https://github.com/fmctools/fmc)).
 - The watch body in the previews is FMC's Watch Pro 2 artwork.
-- Numerals in every face except Reactor HUD, Prohor, Britto, Cathode and Downpour are [Google Sans Flex](https://github.com/googlefonts/googlesans-flex), under the [SIL Open Font License](ios-face/fonts/OFL.txt). Cathode's glowing digits and all of Downpour's lettering are drawn in code; Cathode's small text is Google Sans Flex too. In Prohor and Britto the large numerals are drawn in code, and the small text is [Anek Bangla](https://github.com/EkType/Anek), under the [same license](ios-face/fonts/anek-bangla/OFL.txt).
+- Numerals in every face except Reactor HUD, Prohor, Britto, Cathode, Downpour and the LCD faces are [Google Sans Flex](https://github.com/googlefonts/googlesans-flex), under the [SIL Open Font License](ios-face/fonts/OFL.txt). Cathode's glowing digits and all of Downpour's lettering are drawn in code; Cathode's small text is Google Sans Flex too. The LCD faces' segment digits are drawn in code, and their lettering is Google Sans Flex. In Prohor and Britto the large numerals are drawn in code, and the small text is [Anek Bangla](https://github.com/EkType/Anek), under the [same license](ios-face/fonts/anek-bangla/OFL.txt).
 
 This is an unofficial fan project, not affiliated with CMF or Nothing.
